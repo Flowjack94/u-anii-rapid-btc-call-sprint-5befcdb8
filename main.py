@@ -24,6 +24,7 @@ def main() -> None:
     text = ENTRY.strip()
     assert 1 <= len(text) <= 160, f"entry length {len(text)} out of range"
     assert text.strip(), "entry must not be only whitespace"
+    assert "\n" not in text, "entry must be a single line"
     with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(text + "\n")
 
